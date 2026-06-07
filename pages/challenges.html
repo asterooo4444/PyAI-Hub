@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Challenges - PyAI Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .filter-bar {
+            display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 0.5rem 1.25rem; border-radius: var(--radius-xl);
+            color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary); color: white; border-color: var(--primary);
+        }
+        
+        .challenge-item {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem;
+            display: flex; flex-direction: column; gap: 1rem;
+        }
+        .challenge-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+        }
+        .badge {
+            padding: 0.3rem 0.6rem; border-radius: var(--radius-sm);
+            font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .badge-topic { background: rgba(59, 130, 246, 0.1); color: var(--primary); }
+
+        .solution-box {
+            display: none; background: #1a1a2e; padding: 1rem;
+            border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="python/index.html" class="nav-item"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+                <a href="ai/index.html" class="nav-item"><i class="fa-solid fa-brain"></i><span>AI & Data Science</span></a>
+                <div class="nav-section-title">Practice</div>
+                <a href="challenges.html" class="nav-item active"><i class="fa-solid fa-code"></i><span>Coding Challenges</span></a>
+                <a href="projects.html" class="nav-item"><i class="fa-solid fa-briefcase"></i><span>Projects</span></a>
+                <a href="interview.html" class="nav-item"><i class="fa-solid fa-comments"></i><span>Interview Prep</span></a>
+                <a href="practice-arena.html" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Practice Arena</span></a>
+                <a href="about.html" class="nav-item"><i class="fa-solid fa-circle-user"></i><span>About Developer</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="challenge-search" class="search-input" placeholder="Search challenges...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                    <a href="about.html" class="profile-avatar" title="Ahmed Abdo Profile" style="display: flex; align-items: center;">
+                        <img src="../assets/images/ahmed.jpg" alt="Ahmed Abdo" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; document.getElementById('navbar-avatar-fallback').style.display='block';">
+                        <i class="fa-solid fa-circle-user" id="navbar-avatar-fallback" style="font-size: 1.8rem; color: var(--text-muted);"></i>
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-code" style="color: var(--success);"></i> Challenge Center</h1>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Test your skills with interactive coding problems.</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All Difficulties</button>
+                    <button class="filter-btn" data-filter="easy">Easy</button>
+                    <button class="filter-btn" data-filter="medium">Medium</button>
+                    <button class="filter-btn" data-filter="hard">Hard</button>
+                </div>
+
+                <div id="challenges-container">
+                    <!-- Challenge 1 -->
+                    <div class="challenge-item" data-difficulty="easy">
+                        <div class="challenge-header">
+                            <div>
+                                <h3 style="margin-bottom: 0.5rem;">Sum of Two Numbers</h3>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <span class="badge badge-easy">Easy</span>
+                                    <span class="badge badge-topic">Python Basics</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Write a function `sum_two(a, b)` that takes two numbers and returns their sum.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="c-sol-1" style="align-self: flex-start; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        <div id="c-sol-1" class="solution-box">
+<pre><code class="language-python">def sum_two(a, b):
+    return a + b</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Challenge 2 -->
+                    <div class="challenge-item" data-difficulty="medium">
+                        <div class="challenge-header">
+                            <div>
+                                <h3 style="margin-bottom: 0.5rem;">List Comprehension Filter</h3>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <span class="badge badge-medium">Medium</span>
+                                    <span class="badge badge-topic">Lists</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Given a list of numbers `nums`, write a list comprehension that returns only the even numbers squared.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="c-sol-2" style="align-self: flex-start; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        <div id="c-sol-2" class="solution-box">
+<pre><code class="language-python">nums = [1, 2, 3, 4, 5, 6]
+evens_squared = [x**2 for x in nums if x % 2 == 0]</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/code-snippets.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script>
+        // Simple filtering logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.challenge-item').forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-difficulty') === filter) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search logic
+        const searchInput = document.getElementById('challenge-search');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            document.querySelectorAll('.challenge-item').forEach(item => {
+                const title = item.querySelector('h3').innerText.toLowerCase();
+                const desc = item.querySelector('p').innerText.toLowerCase();
+                if (title.includes(term) || desc.includes(term)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input & Output - Python</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PrismJS for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .lesson-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;
+        }
+        .content-section {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .content-section h2 { margin-bottom: 1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        
+        .real-world-box {
+            background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--success);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        .note-box {
+            background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        
+        .challenge-card {
+            border: 1px solid var(--border-color); border-radius: var(--radius-md);
+            padding: 1.5rem; margin-bottom: 1rem;
+        }
+        .badge {
+            padding: 0.3rem 0.6rem; border-radius: var(--radius-sm);
+            font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        
+        .solution-box {
+            display: none; background: #1a1a2e; padding: 1rem;
+            border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color);
+        }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="index.html" class="nav-item active"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="lesson-header">
+                    <div>
+                        <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Python Modules
+                        </a>
+                        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Input & Output</h1>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Interact with your programs by taking input and printing formatted output.</p>
+                    </div>
+                    <button id="mark-complete-btn" class="btn btn-primary" data-category="python" data-lesson-id="py-02">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <!-- Explanation & Real World -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-book-open"></i> Concept Explanation</h2>
+                    <p>Every interactive program needs a way to communicate with the user. In Python, we use the <code>print()</code> function to send output to the screen, and the <code>input()</code> function to receive input from the user.</p>
+                    
+                    <div class="real-world-box">
+                        <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="fa-solid fa-globe"></i> Real-World Analogy</h4>
+                        <p>Think of a vending machine. Pressing buttons to select a drink is the <strong>Input</strong>. The machine processing your request and dispensing the cold soda is the <strong>Output</strong>. Without input, the machine wouldn't know what you want; without output, you wouldn't get your drink!</p>
+                    </div>
+
+                    <h3>Important Rules:</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem; color: var(--text-muted);">
+                        <li><strong>Input type:</strong> The <code>input()</code> function always returns data as a <strong>String (str)</strong>, even if the user types a number. If you need a number, you must cast it using <code>int()</code> or <code>float()</code>.</li>
+                        <li><strong>F-Strings:</strong> Python offers an elegant way to format strings by prefixing them with an <code>f</code> and placing variables inside curly braces: <code>f"Hello, {name}"</code>.</li>
+                    </ul>
+                </section>
+
+                <!-- Code Examples -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-laptop-code"></i> Code Examples</h2>
+                    <p>Here is how you handle input, output, and type casting in Python:</p>
+                    
+<pre><code class="language-python"># Simple Output
+print("Welcome to PyAI Hub!")
+
+# Taking Input
+user_name = input("Enter your name: ")
+print(f"Hello, {user_name}!")
+
+# Input with Type Casting (Conversion)
+age_input = input("How old are you? ")
+age = int(age_input)  # Convert string to integer
+next_year_age = age + 1
+
+# Formatting Output with f-strings
+print(f"Next year, you will be {next_year_age} years old.")
+</code></pre>
+                </section>
+
+                <!-- Notes & Best Practices -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-lightbulb"></i> Notes & Best Practices</h2>
+                    <div class="note-box">
+                        <h4 style="color: var(--warning); margin-bottom: 0.5rem;">Interview Tip</h4>
+                        <p>A common mistake in code interviews is performing arithmetic operations directly on user inputs without converting them first. Always remember that <code>input()</code> returns a string. Attempting <code>"5" + 2</code> will raise a <code>TypeError</code>.</p>
+                    </div>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                        <li><strong>Best Practice:</strong> Always provide clear, descriptive prompt messages inside <code>input()</code> so users know what to type.</li>
+                        <li><strong>Best Practice:</strong> Use f-strings for string formatting; they are faster, cleaner, and less error-prone than old formats (like <code>%</code> or <code>.format()</code>).</li>
+                    </ul>
+                </section>
+
+                <!-- Challenges -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-dumbbell"></i> Challenges</h2>
+                    
+                    <!-- Easy Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 1: Warm Greeting</h3>
+                            <span class="badge badge-easy">Easy</span>
+                        </div>
+                        <p>Write a script that asks the user for their favorite color, and then prints: <code>"[Color] is a wonderful color!"</code>.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-1" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-1" class="solution-box">
+<pre><code class="language-python">color = input("What is your favorite color? ")
+print(f"{color} is a wonderful color!")</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Medium Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 2: Simple Calculator</h3>
+                            <span class="badge badge-medium">Medium</span>
+                        </div>
+                        <p>Ask the user to input two numbers. Compute their sum, product, and difference, then print them in a single sentence using an f-string.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-2" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-2" class="solution-box">
+<pre><code class="language-python">num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+sum_val = num1 + num2
+prod_val = num1 * num2
+diff_val = num1 - num2
+
+print(f"Sum: {sum_val}, Product: {prod_val}, Difference: {diff_val}")</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Hard Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 3: Formatted Receipt</h3>
+                            <span class="badge badge-hard">Hard</span>
+                        </div>
+                        <p>Write a program that takes an item name, quantity, and price per item as input. Print out a receipt aligned nicely using f-string width specifiers (e.g., <code>{variable:10}</code>).</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-3" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-3" class="solution-box">
+<pre><code class="language-python">item = input("Enter item name: ")
+qty = int(input("Enter quantity: "))
+price = float(input("Enter price: "))
+total = qty * price
+
+print("\n--- RECEIPT ---")
+print(f"{'Item':&lt;15} {'Qty':&lt;5} {'Price':&lt;8} {'Total':&lt;8}")
+print(f"{item:&lt;15} {qty:&lt;5} ${price:&lt;7.2f} ${total:&lt;7.2f}")
+print("----------------")</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/code-snippets.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Prism JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

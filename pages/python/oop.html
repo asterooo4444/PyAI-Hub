@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Oriented Programming - Python</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PrismJS for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .lesson-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;
+        }
+        .content-section {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .content-section h2 { margin-bottom: 1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        
+        .real-world-box {
+            background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--success);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        .note-box {
+            background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        
+        .challenge-card {
+            border: 1px solid var(--border-color); border-radius: var(--radius-md);
+            padding: 1.5rem; margin-bottom: 1rem;
+        }
+        .badge {
+            padding: 0.3rem 0.6rem; border-radius: var(--radius-sm);
+            font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        
+        .solution-box {
+            display: none; background: #1a1a2e; padding: 1rem;
+            border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color);
+        }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="index.html" class="nav-item active"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="lesson-header">
+                    <div>
+                        <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Python Modules
+                        </a>
+                        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Object Oriented Programming</h1>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Structure your software using Classes and Objects for maximum modularity.</p>
+                    </div>
+                    <button id="mark-complete-btn" class="btn btn-primary" data-category="python" data-lesson-id="py-09">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <!-- Explanation & Real World -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-book-open"></i> Concept Explanation</h2>
+                    <p>Object-Oriented Programming (OOP) is a programming paradigm that uses <strong>Objects</strong> to represent data and methods. In OOP, you structure programs by bundling related properties and behaviors into individual objects.</p>
+                    
+                    <div class="real-world-box">
+                        <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="fa-solid fa-globe"></i> Real-World Analogy</h4>
+                        <p>Think of an architectural blueprint for a house. The blueprint is the <strong>Class</strong> (it defines the number of rooms, dimensions, and materials, but isn't a physical house). The actual physical houses built from that blueprint are the <strong>Objects / Instances</strong>. They can have different wall colors or occupants, but they all share the structure defined by the blueprint.</p>
+                    </div>
+
+                    <h3>Core Concepts of OOP:</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem; color: var(--text-muted);">
+                        <li><strong>Class:</strong> A template or blueprint for creating objects.</li>
+                        <li><strong>Object:</strong> An instance of a class.</li>
+                        <li><strong>Constructor (<code>__init__</code>):</strong> A special method automatically called when a new object is created to initialize its attributes.</li>
+                        <li><strong>Self:</strong> Represents the specific instance of the class you are currently working with.</li>
+                    </ul>
+                </section>
+
+                <!-- Code Examples -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-laptop-code"></i> Code Examples</h2>
+                    <p>Here is how you declare a class, define methods, instantiate objects, and inherit behaviors in Python:</p>
+                    
+<pre><code class="language-python"># 1. Defining a Class
+class Dog:
+    # Constructor
+    def __init__(self, name, breed):
+        self.name = name   # Attribute
+        self.breed = breed # Attribute
+
+    # Instance Method
+    def bark(self):
+        return f"{self.name} says Woof!"
+
+# 2. Instantiating Objects (Creating instances)
+dog1 = Dog("Rex", "German Shepherd")
+dog2 = Dog("Bella", "Poodle")
+
+print(dog1.bark()) # Output: Rex says Woof!
+print(dog2.name)   # Output: Bella
+
+# 3. Inheritance Example
+class Puppy(Dog): # Inherits from Dog
+    def play(self):
+        return f"{self.name} is playing with a ball."
+
+little_puppy = Puppy("Max", "Golden Retriever")
+print(little_puppy.bark()) # Inherited method: Max says Woof!
+print(little_puppy.play()) # puppy-specific method
+</code></pre>
+                </section>
+
+                <!-- Notes & Best Practices -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-lightbulb"></i> Notes & Best Practices</h2>
+                    <div class="note-box">
+                        <h4 style="color: var(--warning); margin-bottom: 0.5rem;">Interview Tip</h4>
+                        <p>Prepare to explain the 4 pillars of OOP: <strong>Encapsulation</strong> (hiding internal state), <strong>Inheritance</strong> (reusing parent class features), <strong>Polymorphism</strong> (redefining methods in child classes), and <strong>Abstraction</strong> (hiding complex details). Be ready to sketch a class hierarchy!</p>
+                    </div>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                        <li><strong>Best Practice:</strong> Keep class names in `PascalCase` (e.g. `BankAccount`), while variable and method names should be `snake_case`.</li>
+                        <li><strong>Best Practice:</strong> Avoid deep inheritance trees (more than 3 levels); use composition if possible.</li>
+                    </ul>
+                </section>
+
+                <!-- Challenges -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-dumbbell"></i> Challenges</h2>
+                    
+                    <!-- Easy Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 1: Book Shelf</h3>
+                            <span class="badge badge-easy">Easy</span>
+                        </div>
+                        <p>Define a class named <code>Book</code>. The class constructor should take <code>title</code> and <code>author</code>. Add an instance method <code>get_info()</code> that returns a formatted string like: <code>"'[Title]' by [Author]"</code>.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-1" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-1" class="solution-box">
+<pre><code class="language-python">class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+    
+    def get_info(self):
+        return f"'{self.title}' by {self.author}"
+
+book = Book("1984", "George Orwell")
+print(book.get_info()) # Output: '1984' by George Orwell</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Medium Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 2: ATM Bank Account</h3>
+                            <span class="badge badge-medium">Medium</span>
+                        </div>
+                        <p>Create a class <code>BankAccount</code> with attributes <code>owner</code> and <code>balance</code> (defaults to 0.0). Implement methods <code>deposit(amount)</code>, <code>withdraw(amount)</code> (prevent withdrawal if balance is insufficient), and <code>get_balance()</code>.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-2" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-2" class="solution-box">
+<pre><code class="language-python">class BankAccount:
+    def __init__(self, owner, balance=0.0):
+        self.owner = owner
+        self.balance = balance
+        
+    def deposit(self, amount):
+        self.balance += amount
+        print(f"Deposited ${amount:.2f}")
+        
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("Insufficient funds!")
+        else:
+            self.balance -= amount
+            print(f"Withdrew ${amount:.2f}")
+            
+    def get_balance(self):
+        return self.balance
+
+acct = BankAccount("Yasmine", 100)
+acct.deposit(50)
+acct.withdraw(200) # Output: Insufficient funds!
+acct.withdraw(70)
+print("Balance:", acct.get_balance()) # Output: Balance: 80.0</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Hard Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 3: Vehicle System</h3>
+                            <span class="badge badge-hard">Hard</span>
+                        </div>
+                        <p>Define a base class <code>Vehicle</code> with a constructor taking <code>brand</code> and <code>year</code>, and a method <code>describe()</code>. Create a subclass <code>Car</code> with an additional attribute <code>doors</code>. Override the <code>describe()</code> method in <code>Car</code> to include the number of doors.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-3" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-3" class="solution-box">
+<pre><code class="language-python">class Vehicle:
+    def __init__(self, brand, year):
+        self.brand = brand
+        self.year = year
+        
+    def describe(self):
+        return f"{self.year} {self.brand}"
+
+class Car(Vehicle):
+    def __init__(self, brand, year, doors):
+        super().__init__(brand, year) # Call parent constructor
+        self.doors = doors
+        
+    def describe(self):
+        # Extend parent description
+        return f"{super().describe()} with {self.doors} doors"
+
+car = Car("Tesla", 2023, 4)
+print(car.describe()) # Output: 2023 Tesla with 4 doors</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/code-snippets.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Prism JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

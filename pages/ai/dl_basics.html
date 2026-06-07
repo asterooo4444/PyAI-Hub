@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Learning Basics - AI & Data Science</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .lesson-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
+        .content-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm); }
+        .content-section h2 { margin-bottom: 1rem; color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
+        .real-world-box { background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--success); padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.5rem 0; }
+        .note-box { background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning); padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.5rem 0; }
+        .challenge-card { border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1rem; }
+        .badge { padding: 0.3rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .solution-box { display: none; background: #1a1a2e; padding: 1rem; border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color); }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="../python/index.html" class="nav-item"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+                <a href="index.html" class="nav-item active"><i class="fa-solid fa-brain"></i><span>AI & Data Science</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search topics...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="lesson-header">
+                    <div>
+                        <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to AI Modules
+                        </a>
+                        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Deep Learning Basics</h1>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Introduction to Artificial Neural Networks.</p>
+                    </div>
+                    <button id="mark-complete-btn" class="btn btn-primary" style="background-color: var(--accent);" data-category="ai" data-lesson-id="ai-06">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <!-- Explanation -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-book-open"></i> Concept Explanation</h2>
+                    <p><strong>Deep Learning</strong> is a subset of Machine Learning that uses Artificial Neural Networks with multiple layers (hence "deep") to model complex patterns in data, heavily inspired by the human brain.</p>
+                    <div class="real-world-box">
+                        <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="fa-solid fa-globe"></i> Why Deep Learning?</h4>
+                        <p>While traditional ML models hit a plateau in performance regardless of how much data you feed them, Deep Learning models keep improving as you provide more data.</p>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-network-wired"></i> Core Concepts</h2>
+                    <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-muted);">
+                        <li><strong>Neurons (Nodes):</strong> Mathematical functions that receive inputs, apply weights, and pass them through an activation function.</li>
+                        <li><strong>Activation Functions:</strong> Functions like ReLU or Sigmoid that introduce non-linearity into the network.</li>
+                        <li><strong>Backpropagation:</strong> The algorithm used to adjust weights in the network by calculating the gradient of the loss function.</li>
+                    </ul>
+                </section>
+
+                <!-- Challenges -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-dumbbell"></i> Practice Challenges</h2>
+                    
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 1: Activation Functions</h3>
+                            <span class="badge badge-easy">Easy</span>
+                        </div>
+                        <p>Why do we use activation functions in a Neural Network?</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-dl1" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-dl1" class="solution-box">
+<p style="color: var(--text-muted); margin-bottom: 0;"><strong>Answer:</strong> Activation functions introduce non-linearity into the network, allowing it to learn and model complex, non-linear relationships in the data. Without them, the network would just be a linear regression model.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/search.js"></script>
+    <script src="../../js/code-snippets.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionaries & Sets - Python</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PrismJS for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .lesson-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;
+        }
+        .content-section {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .content-section h2 { margin-bottom: 1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        
+        .real-world-box {
+            background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--success);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        .note-box {
+            background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        
+        .challenge-card {
+            border: 1px solid var(--border-color); border-radius: var(--radius-md);
+            padding: 1.5rem; margin-bottom: 1rem;
+        }
+        .badge {
+            padding: 0.3rem 0.6rem; border-radius: var(--radius-sm);
+            font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        
+        .solution-box {
+            display: none; background: #1a1a2e; padding: 1rem;
+            border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color);
+        }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="index.html" class="nav-item active"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="lesson-header">
+                    <div>
+                        <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Python Modules
+                        </a>
+                        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Dictionaries & Sets</h1>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Manage key-value mappings and non-duplicate sets of data.</p>
+                    </div>
+                    <button id="mark-complete-btn" class="btn btn-primary" data-category="python" data-lesson-id="py-07">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <!-- Explanation & Real World -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-book-open"></i> Concept Explanation</h2>
+                    <p>Python provides two unique, powerful data structures for associative maps and unique sets:</p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted); margin-bottom: 1rem;">
+                        <li><strong>Dictionary (dict):</strong> A collection of <code>key: value</code> pairs. Keys must be unique and immutable, while values can be anything. Very fast for lookups!</li>
+                        <li><strong>Set:</strong> An unordered collection of unique items. Duplicate items are automatically ignored. Great for set operations like union or intersection.</li>
+                    </ul>
+                    
+                    <div class="real-world-box">
+                        <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="fa-solid fa-globe"></i> Real-World Analogy</h4>
+                        <p>A <strong>Dictionary</strong> is like a phone book, where you look up a person's name (the <strong>key</strong>) to find their phone number (the <strong>value</strong>).
+                        <br>A <strong>Set</strong> is like a collection of unique flags. If you buy two flags of the same country, your collection still only contains one unique type of that country flag.</p>
+                    </div>
+                </section>
+
+                <!-- Code Examples -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-laptop-code"></i> Code Examples</h2>
+                    <p>Here is how you use dictionaries and sets in Python:</p>
+                    
+<pre><code class="language-python"># 1. Dictionaries (Key-Value)
+student = {
+    "name": "Ahmed",
+    "age": 22,
+    "courses": ["Python", "ML"]
+}
+# Access values
+print("Name:", student["name"])
+print("Get safely:", student.get("GPA", 4.0)) # returns default 4.0 if not found
+
+# Update/Add keys
+student["age"] = 23
+student["city"] = "Cairo"
+
+# 2. Sets (Unique & Unordered)
+my_set = {1, 2, 2, 3, 3, 3}
+print("Set duplicates removed:", my_set) # Output: {1, 2, 3}
+
+# Set Math Operations
+setA = {1, 2, 3, 4}
+setB = {3, 4, 5, 6}
+
+print("Union (|):", setA | setB)        # Output: {1, 2, 3, 4, 5, 6}
+print("Intersection (&):", setA & setB) # Output: {3, 4}
+print("Difference (-):", setA - setB)   # Output: {1, 2}
+</code></pre>
+                </section>
+
+                <!-- Notes & Best Practices -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-lightbulb"></i> Notes & Best Practices</h2>
+                    <div class="note-box">
+                        <h4 style="color: var(--warning); margin-bottom: 0.5rem;">Interview Tip</h4>
+                        <p>Dict lookup and Set membership check (<code>item in my_set</code>) run in <strong>O(1) time complexity</strong> on average. This is because they use hashing. If you need to search items repeatedly in a coding interview, convert your list to a set first to avoid O(N) linear scans!</p>
+                    </div>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                        <li><strong>Best Practice:</strong> Use <code>dict.get(key, default)</code> instead of indexing directly (<code>dict[key]</code>) if there is any chance the key doesn't exist, to avoid program crashes.</li>
+                        <li><strong>Best Practice:</strong> Set items must be hashable/immutable. You cannot store a list inside a set.</li>
+                    </ul>
+                </section>
+
+                <!-- Challenges -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-dumbbell"></i> Challenges</h2>
+                    
+                    <!-- Easy Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 1: Contact Directory</h3>
+                            <span class="badge badge-easy">Easy</span>
+                        </div>
+                        <p>Create a dictionary representing contact info. Keys should be `"Ahmad"` and `"Sarah"`, with phone numbers as values. Add a third contact `"Mariam"`. Print the contact info for `"Sarah"`.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-1" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-1" class="solution-box">
+<pre><code class="language-python">contacts = {
+    "Ahmad": "012345678",
+    "Sarah": "011223344"
+}
+contacts["Mariam"] = "015566778"
+print("Sarah's Phone:", contacts["Sarah"])</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Medium Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 2: Common Interests</h3>
+                            <span class="badge badge-medium">Medium</span>
+                        </div>
+                        <p>Given two lists: <code>alice_interests = ["Python", "Cooking", "AI", "Gaming"]</code> and <code>bob_interests = ["Gaming", "Football", "AI", "Music"]</code>, use sets to find their common interests.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-2" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-2" class="solution-box">
+<pre><code class="language-python">alice_interests = ["Python", "Cooking", "AI", "Gaming"]
+bob_interests = ["Gaming", "Football", "AI", "Music"]
+
+set_alice = set(alice_interests)
+set_bob = set(bob_interests)
+
+common = set_alice.intersection(set_bob) # or set_alice & set_bob
+print("Common interests:", common)</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Hard Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 3: Word Counter</h3>
+                            <span class="badge badge-hard">Hard</span>
+                        </div>
+                        <p>Write a script that takes a sentence as input, splits it into words, and counts the occurrence frequency of each word using a dictionary. Print the dictionary result.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-3" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-3" class="solution-box">
+<pre><code class="language-python">sentence = input("Enter a sentence: ").lower()
+words = sentence.split()
+counts = {}
+
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+
+print("Word Frequencies:")
+print(counts)</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/code-snippets.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Prism JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

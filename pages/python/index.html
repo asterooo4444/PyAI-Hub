@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Mastery - PyAI Hub</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .progress-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .progress-text { flex: 1; }
+        .progress-bar-bg {
+            background: var(--bg-main);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        .progress-bar-fill {
+            background: var(--secondary);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .topic-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+        .topic-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .topic-info { display: flex; align-items: center; gap: 1rem; }
+        .topic-num { 
+            background: rgba(245, 158, 11, 0.1); 
+            color: var(--warning); 
+            width: 40px; height: 40px; 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 1rem;
+        }
+        .topic-title { font-weight: 600; font-size: 1.1rem; }
+        .topic-status { color: var(--text-muted); font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-brands fa-python"></i>
+                <span>PyAI Hub</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="index.html" class="nav-item active">
+                    <i class="fa-brands fa-python"></i>
+                    <span>Python Mastery</span>
+                </a>
+                <a href="../ai/index.html" class="nav-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>AI & Data Science</span>
+                </a>
+                
+                <div class="nav-section-title">Practice</div>
+                <a href="../challenges.html" class="nav-item">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Coding Challenges</span>
+                </a>
+                <a href="../projects.html" class="nav-item">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="../interview.html" class="nav-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Interview Prep</span>
+                </a>
+                <a href="../practice-arena.html" class="nav-item">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>AI Practice Arena</span>
+                </a>
+                <a href="../about.html" class="nav-item">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>About Developer</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search topics...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <a href="../about.html" class="profile-avatar" title="Ahmed Abdo Profile" style="display: flex; align-items: center;">
+                        <img src="../../assets/images/ahmed.jpg" alt="Ahmed Abdo" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; document.getElementById('navbar-avatar-fallback').style.display='block';">
+                        <i class="fa-solid fa-circle-user" id="navbar-avatar-fallback" style="font-size: 1.8rem; color: var(--text-muted);"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                    <i class="fa-brands fa-python fa-3x" style="color: var(--secondary);"></i>
+                    <div>
+                        <h1 style="font-size: 2.5rem; margin-bottom: 0.2rem;">Python Mastery</h1>
+                        <p style="color: var(--text-muted);">From zero to hero in Python programming.</p>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-container">
+                    <div class="progress-text">
+                        <h3>Your Progress</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Keep going! Consistency is key.</p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="python-progress-bar"></div>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span id="python-progress-text" style="font-size: 2.5rem; font-weight: 700; color: var(--secondary);">0%</span>
+                    </div>
+                </div>
+
+                <h2 style="margin-bottom: 1.5rem;">Modules</h2>
+                
+                <div class="topic-list">
+                    <!-- Topic 1 -->
+                    <a href="variables.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-01">
+                        <div class="topic-info">
+                            <div class="topic-num">1</div>
+                            <span class="topic-title">Variables & Data Types</span>
+                        </div>
+                        <i class="fa-solid fa-circle-check topic-status"></i>
+                    </a>
+                    
+                    <!-- Topic 2 -->
+                    <a href="input_output.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-02">
+                        <div class="topic-info">
+                            <div class="topic-num">2</div>
+                            <span class="topic-title">Input & Output</span>
+                        </div>
+                        <i class="fa-solid fa-circle-check topic-status"></i>
+                    </a>
+
+                    <!-- Topic 3 -->
+                    <a href="operators.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-03">
+                        <div class="topic-info">
+                            <div class="topic-num">3</div>
+                            <span class="topic-title">Operators</span>
+                        </div>
+                        <i class="fa-solid fa-circle-check topic-status"></i>
+                    </a>
+                    
+                    <a href="conditions.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-04"><div class="topic-info"><div class="topic-num">4</div><span class="topic-title">Conditions (If-Else)</span></div><i class="fa-solid fa-circle-check topic-status"></i></a>
+                    <a href="loops.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-05"><div class="topic-info"><div class="topic-num">5</div><span class="topic-title">Loops (For/While)</span></div><i class="fa-solid fa-circle-check topic-status"></i></a>
+                    <a href="lists_tuples.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-06"><div class="topic-info"><div class="topic-num">6</div><span class="topic-title">Lists & Tuples</span></div><i class="fa-solid fa-circle-check topic-status"></i></a>
+                    <a href="dicts_sets.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-07"><div class="topic-info"><div class="topic-num">7</div><span class="topic-title">Dictionaries & Sets</span></div><i class="fa-solid fa-circle-check topic-status"></i></a>
+                    <a href="functions.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-08"><div class="topic-info"><div class="topic-num">8</div><span class="topic-title">Functions</span></div><i class="fa-solid fa-circle-check topic-status"></i></a>
+                    <a href="oop.html" class="topic-card nav-item" data-category="python" data-lesson-id="py-09"><div class="topic-info"><div class="topic-num">9</div><span class="topic-title">Object Oriented Programming</span></div><i class="fa-solid fa-circle-check topic-status"></i></a>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/search.js"></script>
+</body>
+</html>

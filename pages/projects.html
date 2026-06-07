@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - PyAI Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .project-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+        .project-tags { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .badge { padding: 0.3rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+        .badge-python { background: rgba(59, 130, 246, 0.1); color: var(--primary); }
+        .badge-ai { background: rgba(139, 92, 246, 0.1); color: var(--accent); }
+        
+        .project-details { display: none; margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem; }
+        .step-list { margin-left: 1.5rem; color: var(--text-muted); margin-bottom: 1rem; }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="python/index.html" class="nav-item"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+                <a href="ai/index.html" class="nav-item"><i class="fa-solid fa-brain"></i><span>AI & Data Science</span></a>
+                <div class="nav-section-title">Practice</div>
+                <a href="challenges.html" class="nav-item"><i class="fa-solid fa-code"></i><span>Coding Challenges</span></a>
+                <a href="projects.html" class="nav-item active"><i class="fa-solid fa-briefcase"></i><span>Projects</span></a>
+                <a href="interview.html" class="nav-item"><i class="fa-solid fa-comments"></i><span>Interview Prep</span></a>
+                <a href="practice-arena.html" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Practice Arena</span></a>
+                <a href="about.html" class="nav-item"><i class="fa-solid fa-circle-user"></i><span>About Developer</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search projects...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                    <a href="about.html" class="profile-avatar" title="Ahmed Abdo Profile" style="display: flex; align-items: center;">
+                        <img src="../assets/images/ahmed.jpg" alt="Ahmed Abdo" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; document.getElementById('navbar-avatar-fallback').style.display='block';">
+                        <i class="fa-solid fa-circle-user" id="navbar-avatar-fallback" style="font-size: 1.8rem; color: var(--text-muted);"></i>
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-briefcase" style="color: var(--primary);"></i> Projects</h1>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Build real-world applications to solidify your skills.</p>
+                </div>
+
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h2>1. To-Do App (CLI)</h2>
+                            <div class="project-tags">
+                                <span class="badge badge-python">Python Basics</span>
+                                <span class="badge badge-easy" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">Beginner</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary toggle-project-btn"><i class="fa-solid fa-chevron-down"></i> View Project</button>
+                    </div>
+                    <p style="color: var(--text-muted);">A command-line interface application to manage daily tasks, demonstrating lists and functions.</p>
+                    
+                    <div class="project-details">
+                        <h3>Requirements</h3>
+                        <ul class="step-list">
+                            <li>Python 3.x</li>
+                            <li>Understanding of loops and lists</li>
+                        </ul>
+                        <h3>Steps</h3>
+                        <ol class="step-list">
+                            <li>Create an empty list to store tasks.</li>
+                            <li>Create a while loop for the main menu.</li>
+                            <li>Implement functions to add, view, and delete tasks.</li>
+                        </ol>
+                        <h3>Final Code</h3>
+<pre><code class="language-python">tasks = []
+
+def show_tasks():
+    print("\n--- To-Do List ---")
+    for i, task in enumerate(tasks):
+        print(f"{i+1}. {task}")
+    print("------------------\n")
+
+while True:
+    print("1. Add Task  2. View Tasks  3. Exit")
+    choice = input("Choose: ")
+    
+    if choice == '1':
+        task = input("Enter task: ")
+        tasks.append(task)
+    elif choice == '2':
+        show_tasks()
+    elif choice == '3':
+        break
+</code></pre>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div>
+                            <h2>2. Titanic Dataset Analysis</h2>
+                            <div class="project-tags">
+                                <span class="badge badge-ai">Data Science</span>
+                                <span class="badge badge-medium" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">Intermediate</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary toggle-project-btn"><i class="fa-solid fa-chevron-down"></i> View Project</button>
+                    </div>
+                    <p style="color: var(--text-muted);">Analyze passenger data from the Titanic using Pandas and Matplotlib to find survival patterns.</p>
+                    
+                    <div class="project-details">
+                        <h3>Requirements</h3>
+                        <ul class="step-list">
+                            <li>Pandas & Matplotlib</li>
+                            <li>CSV Dataset</li>
+                        </ul>
+                        <h3>Steps</h3>
+                        <ol class="step-list">
+                            <li>Load the `titanic.csv` dataset.</li>
+                            <li>Clean the missing Age values.</li>
+                            <li>Group by gender and calculate survival rates.</li>
+                        </ol>
+                        <h3>Final Code Snippet</h3>
+<pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('titanic.csv')
+
+# Clean Data
+df['Age'].fillna(df['Age'].median(), inplace=True)
+
+# Survival by Gender
+survival_rates = df.groupby('Sex')['Survived'].mean()
+print(survival_rates)
+
+survival_rates.plot(kind='bar', color=['blue', 'pink'])
+plt.title('Survival Rate by Gender')
+plt.show()
+</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="../js/code-snippets.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script>
+        document.querySelectorAll('.toggle-project-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const details = btn.closest('.project-card').querySelector('.project-details');
+                if (details.style.display === 'block') {
+                    details.style.display = 'none';
+                    btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> View Project';
+                } else {
+                    details.style.display = 'block';
+                    btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Hide Project';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

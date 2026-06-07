@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matplotlib & Seaborn - AI & Data Science</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .lesson-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
+        .content-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm); }
+        .content-section h2 { margin-bottom: 1rem; color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
+        .real-world-box { background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--success); padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.5rem 0; }
+        .note-box { background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning); padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.5rem 0; }
+        .challenge-card { border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1rem; }
+        .badge { padding: 0.3rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .solution-box { display: none; background: #1a1a2e; padding: 1rem; border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color); }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="../python/index.html" class="nav-item"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+                <a href="index.html" class="nav-item active"><i class="fa-solid fa-brain"></i><span>AI & Data Science</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search topics...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="lesson-header">
+                    <div>
+                        <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to AI Modules
+                        </a>
+                        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Matplotlib & Seaborn</h1>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Data Visualization Libraries in Python.</p>
+                    </div>
+                    <button id="mark-complete-btn" class="btn btn-primary" style="background-color: var(--accent);" data-category="ai" data-lesson-id="ai-03">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <!-- Explanation -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-book-open"></i> Concept Explanation</h2>
+                    <p><strong>Matplotlib</strong> is the fundamental plotting library in Python. It provides full control over every element in a plot. <strong>Seaborn</strong> is built on top of Matplotlib and makes it easier to draw attractive statistical graphs with less code.</p>
+                </section>
+
+                <!-- Code Examples -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-laptop-code"></i> Code Example</h2>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+# Sample data
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([10, 20, 15, 25, 30])
+
+# Matplotlib Line Plot
+plt.plot(x, y, marker='o', color='blue', label='Growth')
+plt.title('Basic Line Plot')
+plt.xlabel('X Axis')
+plt.ylabel('Y Axis')
+plt.legend()
+plt.show()
+
+# Seaborn Bar Plot
+sns.barplot(x=["A", "B", "C"], y=[15, 10, 25], palette="viridis")
+plt.title('Seaborn Bar Plot')
+plt.show()
+</code></pre>
+                </section>
+
+                <!-- Challenges -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-dumbbell"></i> Practice Challenges</h2>
+                    
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 1: Scatter Plot</h3>
+                            <span class="badge badge-easy">Easy</span>
+                        </div>
+                        <p>Create a scatter plot using Matplotlib with `x = [1, 2, 3]` and `y = [4, 1, 3]`. Color the points red.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-m1" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-m1" class="solution-box">
+<pre><code class="language-python">import matplotlib.pyplot as plt
+
+plt.scatter([1, 2, 3], [4, 1, 3], color='red')
+plt.show()</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/search.js"></script>
+    <script src="../../js/code-snippets.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

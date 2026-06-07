@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lists & Tuples - Python</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PrismJS for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .lesson-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;
+        }
+        .content-section {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .content-section h2 { margin-bottom: 1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        
+        .real-world-box {
+            background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--success);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        .note-box {
+            background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        
+        .challenge-card {
+            border: 1px solid var(--border-color); border-radius: var(--radius-md);
+            padding: 1.5rem; margin-bottom: 1rem;
+        }
+        .badge {
+            padding: 0.3rem 0.6rem; border-radius: var(--radius-sm);
+            font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        
+        .solution-box {
+            display: none; background: #1a1a2e; padding: 1rem;
+            border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color);
+        }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="index.html" class="nav-item active"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="lesson-header">
+                    <div>
+                        <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Python Modules
+                        </a>
+                        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Lists & Tuples</h1>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Store collections of items using mutable Lists and immutable Tuples.</p>
+                    </div>
+                    <button id="mark-complete-btn" class="btn btn-primary" data-category="python" data-lesson-id="py-06">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <!-- Explanation & Real World -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-book-open"></i> Concept Explanation</h2>
+                    <p>Lists and Tuples are sequence data types in Python that let you store multiple items in a single variable.</p>
+                    
+                    <div class="real-world-box">
+                        <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="fa-solid fa-globe"></i> Real-World Analogy</h4>
+                        <p>A <strong>List</strong> is like a grocery shopping list. You can add items, remove items, or swap out one item for another.
+                        <br>A <strong>Tuple</strong> is like your Birth Certificate. It contains specific ordered fields (Date, Location, Name), and once it's created, you are not allowed to change any of the details.</p>
+                    </div>
+
+                    <h3>Key Differences:</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem; color: var(--text-muted);">
+                        <li><strong>Lists:</strong> Declared with square brackets <code>[]</code>. They are <strong>mutable</strong> (can be changed).</li>
+                        <li><strong>Tuples:</strong> Declared with parentheses <code>()</code>. They are <strong>immutable</strong> (cannot be changed once created). Tuples are faster and safer for fixed datasets.</li>
+                        <li><strong>Indexing:</strong> Both are zero-indexed (first element is at <code>[0]</code>) and support negative indexing (last element is at <code>[-1]</code>).</li>
+                    </ul>
+                </section>
+
+                <!-- Code Examples -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-laptop-code"></i> Code Examples</h2>
+                    <p>Here is how you declare and manipulate lists and tuples in Python:</p>
+                    
+<pre><code class="language-python"># 1. Lists (Mutable)
+fruits = ["apple", "banana", "cherry"]
+fruits.append("orange")      # Add to end
+fruits.insert(1, "blueberry") # Add at index 1
+fruits.remove("banana")      # Remove by value
+
+print("List:", fruits)       # Output: ['apple', 'blueberry', 'cherry', 'orange']
+print("First fruit:", fruits[0])
+
+# 2. Tuples (Immutable)
+coordinates = (10.5, 20.3)
+print("Tuple:", coordinates)
+# coordinates[0] = 5.0  # Throws TypeError: 'tuple' object does not support item assignment
+
+# 3. List Slicing [start:stop:step]
+numbers = [0, 1, 2, 3, 4, 5, 6, 7]
+print("Slice [1:4]:", numbers[1:4])  # Output: [1, 2, 3]
+print("Step slice [::2]:", numbers[::2]) # Output: [0, 2, 4, 6]
+print("Reverse list [::-1]:", numbers[::-1]) # Output: [7, 6, 5, 4, 3, 2, 1, 0]
+</code></pre>
+                </section>
+
+                <!-- Notes & Best Practices -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-lightbulb"></i> Notes & Best Practices</h2>
+                    <div class="note-box">
+                        <h4 style="color: var(--warning); margin-bottom: 0.5rem;">Interview Tip</h4>
+                        <p>Interviewers love to ask: "What is the difference between a list and a tuple?" Your answer should mention <strong>mutability</strong> (tuples cannot be altered, lists can), <strong>syntax</strong> (brackets vs parentheses), and <strong>memory/performance</strong> (tuples use less memory and are faster than lists).</p>
+                    </div>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                        <li><strong>Best Practice:</strong> Use tuples for fixed data collections (like days of the week, GPS coordinates, configuration keys).</li>
+                        <li><strong>Best Practice:</strong> Use list slicing instead of writing loops to create sublists or reverse lists.</li>
+                    </ul>
+                </section>
+
+                <!-- Challenges -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-dumbbell"></i> Challenges</h2>
+                    
+                    <!-- Easy Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 1: Team Manager</h3>
+                            <span class="badge badge-easy">Easy</span>
+                        </div>
+                        <p>Create a list named `team` with three names. Append `"Samer"` to the list. Remove the first name from the list. Print the final list.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-1" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-1" class="solution-box">
+<pre><code class="language-python">team = ["Ahmad", "Layla", "Youssef"]
+team.append("Samer")
+team.pop(0) # or team.remove("Ahmad")
+print(team)</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Medium Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 2: Min/Max Finder</h3>
+                            <span class="badge badge-medium">Medium</span>
+                        </div>
+                        <p>Given the list <code>vals = [14, 2, 45, 8, 21, 6]</code>, write a loop to find the largest and smallest numbers in the list. Do not use built-in <code>min()</code> or <code>max()</code> functions.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-2" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-2" class="solution-box">
+<pre><code class="language-python">vals = [14, 2, 45, 8, 21, 6]
+largest = vals[0]
+smallest = vals[0]
+
+for num in vals:
+    if num > largest:
+        largest = num
+    if num < smallest:
+        smallest = num
+
+print("Largest:", largest)
+print("Smallest:", smallest)</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Hard Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 3: List Subdivider</h3>
+                            <span class="badge badge-hard">Hard</span>
+                        </div>
+                        <p>Write a script that takes a list of integers, extracts all elements except the first and last, and reverses the remaining sublist using list slicing.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-3" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-3" class="solution-box">
+<pre><code class="language-python">my_list = [10, 20, 30, 40, 50, 60, 70]
+
+# Slice from index 1 to second-to-last index -1, and reverse with step -1
+sub_reversed = my_list[1:-1][::-1]
+
+print("Original:", my_list)
+print("Result:", sub_reversed) # Output: [60, 50, 40, 30, 20]</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/code-snippets.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Prism JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

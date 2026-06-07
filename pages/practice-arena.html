@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Practice Arena - PyAI Hub</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    
+    <!-- Icons and Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    
+    <style>
+        /* Modern IDE Workspace Layout */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            align-items: stretch;
+        }
+
+        @media (max-width: 992px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Config Panel */
+        .config-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .config-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .config-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .select-input {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            outline: none;
+            font-size: 0.95rem;
+            min-width: 180px;
+        }
+
+        .diff-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .diff-btn {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .diff-btn:hover, .diff-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .diff-btn.active[data-diff="easy"] { background-color: var(--success); border-color: var(--success); }
+        .diff-btn.active[data-diff="medium"] { background-color: var(--warning); border-color: var(--warning); }
+        .diff-btn.active[data-diff="hard"] { background-color: var(--danger); border-color: var(--danger); }
+
+        /* Left Panel - Challenge details */
+        .challenge-info-pane {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            height: calc(100% - 130px);
+            min-height: 480px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .challenge-header-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .badge-topic { background: rgba(59, 130, 246, 0.1); color: var(--primary); }
+
+        .challenge-desc-content {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Right Panel - Editor Workspace */
+        .editor-workspace {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .editor-container {
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-md);
+        }
+
+        .editor-header {
+            background: #1e293b;
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-tab {
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .editor-wrapper {
+            display: flex;
+            position: relative;
+            background: #0b0f19;
+            height: 380px;
+        }
+
+        .gutter-line-numbers {
+            width: 45px;
+            background: #090d16;
+            color: #475569;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            text-align: right;
+            padding: 1rem 0.5rem 1rem 0;
+            border-right: 1px solid #1e293b;
+            user-select: none;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        .code-editor-area {
+            flex: 1;
+            background: transparent;
+            color: #f8fafc;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            padding: 1rem;
+            line-height: 1.5;
+            overflow-y: auto;
+            white-space: pre;
+            tab-size: 4;
+        }
+
+        /* Editor Control Buttons */
+        .editor-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Console Output area */
+        .console-container {
+            background: #090d16;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 250px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .console-header-tabs {
+            background: #1e293b;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.8rem 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .console-body {
+            padding: 1.2rem;
+            flex: 1;
+            height: 200px;
+            overflow-y: auto;
+        }
+
+        .console-pane {
+            display: none;
+            height: 100%;
+        }
+
+        #panel-console {
+            display: block;
+        }
+
+        .console-output-box {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            height: 100%;
+        }
+
+        .console-line.stdout {
+            color: #f8fafc;
+            margin-bottom: 0.3rem;
+        }
+
+        .console-line.stderr {
+            color: var(--danger);
+            margin-bottom: 0.3rem;
+            background: rgba(239, 68, 68, 0.05);
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        /* Test Cases list styling */
+        .test-cases-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .test-case-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .test-case-item.pending {
+            border-left: 4px solid var(--warning);
+        }
+
+        .test-case-item.passed {
+            border-left: 4px solid var(--success);
+            background: rgba(16, 185, 129, 0.03);
+        }
+
+        .test-case-item.failed {
+            border-left: 4px solid var(--danger);
+            background: rgba(239, 68, 68, 0.03);
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+
+        .test-status-icon {
+            font-size: 1.1rem;
+        }
+
+        .test-body {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* AI Tutor feedback container */
+        .ai-feedback-container {
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        .ai-feedback-container h3 {
+            color: var(--accent);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .ai-feedback-container p {
+            margin-bottom: 0.75rem;
+        }
+
+        .ai-feedback-container ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .ai-feedback-container code {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--accent);
+            padding: 0.15rem 0.3rem;
+            border-radius: var(--radius-sm);
+        }
+
+        /* WebAssembly Engine status indicator */
+        .engine-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-xl);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--danger);
+        }
+
+        .status-dot.pulse {
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Modal Dialog */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close-trigger {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        /* Arabic / RTL alignments */
+        html[dir="rtl"] .workspace-grid {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .gutter-line-numbers {
+            border-right: none;
+            border-left: 1px solid #1e293b;
+            padding: 1rem 0 1rem 0.5rem;
+            text-align: left;
+        }
+
+        html[dir="rtl"] .modal-footer {
+            justify-content: flex-start;
+        }
+
+        html[dir="rtl"] .ai-feedback-container ul {
+            margin-left: 0;
+            margin-right: 1.5rem;
+            text-align: right;
+        }
+
+        html[dir="rtl"] .test-case-item {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .challenge-info-pane {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-brands fa-python"></i>
+                <span>PyAI Hub</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="python/index.html" class="nav-item">
+                    <i class="fa-brands fa-python"></i>
+                    <span>Python Mastery</span>
+                </a>
+                <a href="ai/index.html" class="nav-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>AI & Data Science</span>
+                </a>
+                
+                <div class="nav-section-title">Practice</div>
+                <a href="challenges.html" class="nav-item">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Coding Challenges</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="interview.html" class="nav-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Interview Prep</span>
+                </a>
+                <a href="practice-arena.html" class="nav-item active">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>AI Practice Arena</span>
+                </a>
+                <a href="about.html" class="nav-item">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span>About Developer</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="engine-status-badge">
+                        <span class="status-dot" id="engine-status-dot"></span>
+                        <span id="engine-status-text">Loading engine...</span>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn btn-primary" id="btn-key-settings" style="font-size: 0.85rem; padding: 0.4rem 1rem; background-color: var(--accent);">
+                        <i class="fa-solid fa-key"></i> API Key Settings
+                    </button>
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <a href="about.html" class="profile-avatar" title="Ahmed Abdo Profile" style="display: flex; align-items: center;">
+                        <img src="../assets/images/ahmed.jpg" alt="Ahmed Abdo" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; document.getElementById('navbar-avatar-fallback').style.display='block';">
+                        <i class="fa-solid fa-circle-user" id="navbar-avatar-fallback" style="font-size: 1.8rem; color: var(--text-muted);"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content" style="padding-bottom: 3rem;">
+                <div style="margin-bottom: 1.5rem;">
+                    <h1 style="font-size: 2.3rem; margin-bottom: 0.3rem;"><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i> AI Practice Arena</h1>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Write code, run it inside your browser via WebAssembly, and get mentored by AI.</p>
+                </div>
+
+                <!-- Config Card Selector -->
+                <div class="config-card">
+                    <div class="config-row">
+                        <div class="config-item">
+                            <span id="label-topic" style="font-weight: 600; font-size: 0.9rem;">Topic:</span>
+                            <select id="topic-select" class="select-input">
+                                <option value="basics">Variables & Basics</option>
+                                <option value="conditions">Conditionals (If-Else)</option>
+                                <option value="loops">Loops (For/While)</option>
+                                <option value="lists">Lists & Collections</option>
+                                <option value="dicts">Dictionaries & Sets</option>
+                                <option value="functions">Functions & Parameters</option>
+                                <option value="oop">Object-Oriented (OOP)</option>
+                                <option value="ai">AI libraries (NumPy/Pandas)</option>
+                            </select>
+                        </div>
+
+                        <div class="config-item">
+                            <span id="label-difficulty" style="font-weight: 600; font-size: 0.9rem;">Difficulty:</span>
+                            <div class="diff-group">
+                                <button class="diff-btn active" data-diff="easy" id="difficulty-easy">Easy</button>
+                                <button class="diff-btn" data-diff="medium" id="difficulty-medium">Medium</button>
+                                <button class="diff-btn" data-diff="hard" id="difficulty-hard">Hard</button>
+                            </div>
+                        </div>
+
+                        <div style="flex: 1; display: flex; justify-content: flex-end; align-items: flex-end; height: 100%;">
+                            <button class="btn btn-primary" id="btn-generate" onclick="generateAIChallenge()" style="background-color: var(--accent);">
+                                <i class="fa-solid fa-robot"></i> Generate AI Challenge
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workspace Grid -->
+                <div class="workspace-grid">
+                    <!-- Left: Description and details -->
+                    <div>
+                        <div class="challenge-info-pane">
+                            <div class="challenge-header-tags">
+                                <span class="badge badge-topic" id="challenge-topic-badge">BASICS</span>
+                                <span class="badge badge-easy" id="challenge-difficulty-badge">EASY</span>
+                            </div>
+                            <h2 id="challenge-title" style="font-size: 1.5rem;">Loading Challenge...</h2>
+                            <div class="challenge-desc-content" id="challenge-desc">
+                                Select a topic and difficulty to start practicing.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Editor and Console -->
+                    <div class="editor-workspace">
+                        <div class="editor-container">
+                            <div class="editor-header">
+                                <span class="editor-tab">
+                                    <i class="fa-brands fa-python" style="color: var(--secondary);"></i> main.py
+                                </span>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn-icon" id="btn-copy" onclick="copyCodeToClipboard()" title="Copy Code">
+                                        <i class="fa-solid fa-copy"></i>
+                                    </button>
+                                    <button class="btn-icon" id="btn-reset" onclick="resetStarterCode()" title="Reset Code">
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="editor-wrapper">
+                                <div class="gutter-line-numbers" id="gutter-line-numbers">
+                                    <div>1</div>
+                                </div>
+                                <textarea class="code-editor-area" id="code-editor-area" spellcheck="false" placeholder="# Write Python code here..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Workspace Actions -->
+                        <div class="editor-controls">
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn" id="btn-run" onclick="runUserCode()" style="background-color: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);">
+                                    <i class="fa-solid fa-play"></i> Run Code
+                                </button>
+                                <button class="btn btn-primary" id="btn-submit" onclick="submitUserCode()" style="background-color: var(--success);">
+                                    <i class="fa-solid fa-check"></i> Submit Code
+                                </button>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn" id="btn-hint" onclick="showHint()" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                                    <i class="fa-solid fa-lightbulb"></i> Hint
+                                </button>
+                                <button class="btn" id="btn-ai-review" onclick="askAICoach()" style="background: rgba(139, 92, 246, 0.1); color: var(--accent);">
+                                    <i class="fa-solid fa-brain"></i> Ask AI Tutor
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Console Output container -->
+                        <div class="console-container">
+                            <div class="console-header-tabs">
+                                <button class="tab-btn active" id="tab-console-btn" onclick="showTab('console')">Console Output</button>
+                                <button class="tab-btn" id="tab-tests-btn" onclick="showTab('tests')">Test Cases</button>
+                                <button class="tab-btn" id="tab-ai-btn" onclick="showTab('ai')">AI Coach</button>
+                            </div>
+                            <div class="console-body">
+                                <!-- Console Pane -->
+                                <div class="console-pane" id="panel-console">
+                                    <div class="console-output-box" id="console-output"></div>
+                                </div>
+                                <!-- Test Cases Pane -->
+                                <div class="console-pane" id="panel-tests" style="display: none;">
+                                    <div class="test-cases-list" id="test-cases-list">
+                                        <!-- Test items injected dynamically -->
+                                    </div>
+                                </div>
+                                <!-- AI Tutor Feedback Pane -->
+                                <div class="console-pane" id="panel-ai" style="display: none;">
+                                    <div class="console-output-box" id="ai-coach-output" style="white-space: normal;">
+                                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 2rem; color: var(--text-muted); text-align: center;">
+                                            <i class="fa-solid fa-brain fa-2x" style="color: var(--accent); margin-bottom: 1rem; opacity: 0.5;"></i>
+                                            <p>Submit your code and click "Ask AI Tutor" to get detailed optimization tips and explanations!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- API Key settings modal overlay -->
+    <div class="modal-overlay" id="api-key-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-key-title" style="font-size: 1.25rem; font-weight: 600;">Gemini API Settings</h3>
+                <button class="modal-close-trigger"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-key-desc" style="color: var(--text-muted); font-size: 0.95rem;">
+                    Input your Gemini API Key to enable dynamic challenge generation and code reviews. The key is saved locally in your browser.
+                </p>
+                <div class="config-item" style="margin-top: 0.5rem;">
+                    <input type="password" class="select-input" id="api-key-input" placeholder="Enter Gemini API Key..." style="width: 100%;">
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">
+                    Get a free API key from <a href="https://aistudio.google.com/" target="_blank" style="color: var(--accent); text-decoration: underline;">Google AI Studio</a>.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="modal-key-close" style="background: var(--bg-main); color: var(--text-main);">Close</button>
+                <button class="btn btn-primary" id="modal-key-save" style="background: var(--accent);">Save Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops (For/While) - Python</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/layout.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PrismJS for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .lesson-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;
+        }
+        .content-section {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .content-section h2 { margin-bottom: 1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        
+        .real-world-box {
+            background: rgba(16, 185, 129, 0.05); border-left: 4px solid var(--success);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        .note-box {
+            background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--warning);
+            padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+        
+        .challenge-card {
+            border: 1px solid var(--border-color); border-radius: var(--radius-md);
+            padding: 1.5rem; margin-bottom: 1rem;
+        }
+        .badge {
+            padding: 0.3rem 0.6rem; border-radius: var(--radius-sm);
+            font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-easy { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .badge-medium { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .badge-hard { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        
+        .solution-box {
+            display: none; background: #1a1a2e; padding: 1rem;
+            border-radius: var(--radius-md); margin-top: 1rem; border: 1px solid var(--border-color);
+        }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="index.html" class="nav-item active"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="lesson-header">
+                    <div>
+                        <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: inline-block;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Python Modules
+                        </a>
+                        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Loops (For/While)</h1>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Automate repeating tasks using Python's iteration statements.</p>
+                    </div>
+                    <button id="mark-complete-btn" class="btn btn-primary" data-category="python" data-lesson-id="py-05">
+                        Mark as Complete
+                    </button>
+                </div>
+
+                <!-- Explanation & Real World -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-book-open"></i> Concept Explanation</h2>
+                    <p>Loops are used to execute a block of code repeatedly. Python supports two main types of loops:</p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted); margin-bottom: 1rem;">
+                        <li><strong>For Loop:</strong> Used when you want to repeat a block of code a specific number of times or iterate over a sequence (like a list or range).</li>
+                        <li><strong>While Loop:</strong> Used when you want to repeat a block of code as long as a certain condition remains True.</li>
+                    </ul>
+                    
+                    <div class="real-world-box">
+                        <h4 style="color: var(--success); margin-bottom: 0.5rem;"><i class="fa-solid fa-globe"></i> Real-World Analogy</h4>
+                        <p>Think of exercising. Doing 10 pushups is like a <strong>For Loop</strong> (you count exactly from 1 to 10). Jogging until you get tired is like a <strong>While Loop</strong> (you keep running as long as your energy condition is True).</p>
+                    </div>
+
+                    <h3>Loop Control Keywords:</h3>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                        <li><code>break</code>: Instantly terminates the loop.</li>
+                        <li><code>continue</code>: Skips the rest of the current iteration and jumps to the next one.</li>
+                    </ul>
+                </section>
+
+                <!-- Code Examples -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-laptop-code"></i> Code Examples</h2>
+                    <p>Here are basic examples of loops in Python:</p>
+                    
+<pre><code class="language-python"># For Loop with range()
+# range(5) generates numbers 0, 1, 2, 3, 4
+for i in range(5):
+    print("For Iteration:", i)
+
+# While Loop
+count = 1
+while count <= 3:
+    print("While count:", count)
+    count += 1
+
+# Break & Continue
+for num in range(1, 10):
+    if num == 3:
+        continue # Skip 3
+    if num == 6:
+        break    # Stop loop at 6
+    print("Number:", num)
+</code></pre>
+                </section>
+
+                <!-- Notes & Best Practices -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-lightbulb"></i> Notes & Best Practices</h2>
+                    <div class="note-box">
+                        <h4 style="color: var(--warning); margin-bottom: 0.5rem;">Interview Tip</h4>
+                        <p>A frequent bug in while loops is creating an <strong>infinite loop</strong> because the condition is never updated to False. In coding assessments, make sure your while loop counter increments/decrements or has a clear termination condition.</p>
+                    </div>
+                    <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                        <li><strong>Best Practice:</strong> Prefer <code>for</code> loops over <code>while</code> loops when iterating through collections (lists, tuples, dicts), as they are safer and less prone to infinite loops.</li>
+                        <li><strong>Tip:</strong> Use the <code>enumerate()</code> function inside for loops if you need both the index and the item value.</li>
+                    </ul>
+                </section>
+
+                <!-- Challenges -->
+                <section class="content-section">
+                    <h2><i class="fa-solid fa-dumbbell"></i> Challenges</h2>
+                    
+                    <!-- Easy Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 1: Sum of Even Numbers</h3>
+                            <span class="badge badge-easy">Easy</span>
+                        </div>
+                        <p>Write a script to compute and print the sum of all even numbers from `1` to `100` inclusive using a loop.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-1" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-1" class="solution-box">
+<pre><code class="language-python">total_sum = 0
+for num in range(1, 101):
+    if num % 2 == 0:
+        total_sum += num
+print("Sum of evens:", total_sum)</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Medium Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 2: Factorial Finder</h3>
+                            <span class="badge badge-medium">Medium</span>
+                        </div>
+                        <p>Calculate the factorial of an input number (e.g., 5! = 5 * 4 * 3 * 2 * 1 = 120) using a loop.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-2" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-2" class="solution-box">
+<pre><code class="language-python">num = int(input("Enter number: "))
+factorial = 1
+
+for i in range(1, num + 1):
+    factorial *= i
+
+print(f"Factorial of {num} is {factorial}")</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Hard Challenge -->
+                    <div class="challenge-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3 style="font-size: 1.2rem;">Challenge 3: Guessing Game</h3>
+                            <span class="badge badge-hard">Hard</span>
+                        </div>
+                        <p>Create a simple guessing game. Hardcode a target number (e.g., `7`). In a <code>while</code> loop, repeatedly ask the user to guess the number. Give them up to `3` attempts. If they guess correctly, print <code>"Winner!"</code> and break. If they run out of attempts, print <code>"Game Over!"</code>.</p>
+                        <button class="btn btn-primary toggle-solution-btn" data-target="sol-3" style="margin-top: 1rem; font-size: 0.85rem;"><i class="fa-solid fa-eye"></i> Show Solution</button>
+                        
+                        <div id="sol-3" class="solution-box">
+<pre><code class="language-python">secret_num = 7
+attempts = 3
+
+while attempts > 0:
+    guess = int(input("Guess the number (1-10): "))
+    if guess == secret_num:
+        print("Winner!")
+        break
+    else:
+        attempts -= 1
+        print(f"Incorrect. {attempts} attempts left.")
+
+if attempts == 0:
+    print("Game Over!")</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/progress.js"></script>
+    <script src="../../js/code-snippets.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Prism JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

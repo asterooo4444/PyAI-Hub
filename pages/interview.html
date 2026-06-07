@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Prep - PyAI Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        .tabs { display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); }
+        .tab-btn { background: none; border: none; color: var(--text-muted); padding: 1rem 2rem; font-size: 1.1rem; cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: bold; }
+        
+        .qa-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-bottom: 1rem; overflow: hidden; }
+        .qa-question { padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; background: rgba(0,0,0,0.02); }
+        .qa-question:hover { background: var(--bg-main); }
+        .qa-answer { padding: 1.5rem; border-top: 1px solid var(--border-color); display: none; color: var(--text-muted); }
+        .qa-answer h4 { color: var(--text-main); margin-top: 1rem; margin-bottom: 0.5rem; }
+        pre { border-radius: var(--radius-md); margin: 1rem 0 !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><i class="fa-brands fa-python"></i><span>PyAI Hub</span></div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <div class="nav-section-title">Learning Paths</div>
+                <a href="python/index.html" class="nav-item"><i class="fa-brands fa-python"></i><span>Python Mastery</span></a>
+                <a href="ai/index.html" class="nav-item"><i class="fa-solid fa-brain"></i><span>AI & Data Science</span></a>
+                <div class="nav-section-title">Practice</div>
+                <a href="challenges.html" class="nav-item"><i class="fa-solid fa-code"></i><span>Coding Challenges</span></a>
+                <a href="projects.html" class="nav-item"><i class="fa-solid fa-briefcase"></i><span>Projects</span></a>
+                <a href="interview.html" class="nav-item active"><i class="fa-solid fa-comments"></i><span>Interview Prep</span></a>
+                <a href="practice-arena.html" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Practice Arena</span></a>
+                <a href="about.html" class="nav-item"><i class="fa-solid fa-circle-user"></i><span>About Developer</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle btn-icon" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search questions...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-icon" id="theme-toggle"><i class="fa-solid fa-sun"></i></button>
+                    <a href="about.html" class="profile-avatar" title="Ahmed Abdo Profile" style="display: flex; align-items: center;">
+                        <img src="../assets/images/ahmed.jpg" alt="Ahmed Abdo" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; document.getElementById('navbar-avatar-fallback').style.display='block';">
+                        <i class="fa-solid fa-circle-user" id="navbar-avatar-fallback" style="font-size: 1.8rem; color: var(--text-muted);"></i>
+                    </a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-comments" style="color: var(--secondary);"></i> Interview Prep</h1>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Top questions asked in Python and AI interviews.</p>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="python-qa">Python</button>
+                    <button class="tab-btn" data-target="ai-qa">AI & Machine Learning</button>
+                </div>
+
+                <!-- Python QA -->
+                <div id="python-qa" class="tab-content">
+                    <div class="qa-card">
+                        <div class="qa-question">
+                            <span>1. What is the difference between a list and a tuple?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="qa-answer">
+                            <p><strong>Answer:</strong> The main difference is that lists are mutable (can be changed after creation), while tuples are immutable (cannot be changed).</p>
+                            <h4>Explanation:</h4>
+                            <p>Because tuples are immutable, they are faster and consume less memory. They are often used as keys in dictionaries, whereas lists cannot be used as dictionary keys.</p>
+                            <h4>Example:</h4>
+<pre><code class="language-python">my_list = [1, 2, 3]
+my_list[0] = 99 # Valid
+
+my_tuple = (1, 2, 3)
+my_tuple[0] = 99 # Raises TypeError
+</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="qa-card">
+                        <div class="qa-question">
+                            <span>2. What are Python decorators?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="qa-answer">
+                            <p><strong>Answer:</strong> Decorators are a design pattern in Python that allows a user to add new functionality to an existing object without modifying its structure.</p>
+                            <h4>Explanation:</h4>
+                            <p>They are usually called before the definition of a function you want to decorate. In Python, decorators are functions that take another function as an argument and extend its behavior.</p>
+                            <h4>Example:</h4>
+<pre><code class="language-python">def my_decorator(func):
+    def wrapper():
+        print("Before function execution")
+        func()
+        print("After function execution")
+    return wrapper
+
+@my_decorator
+def say_hello():
+    print("Hello!")
+
+say_hello()
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI QA -->
+                <div id="ai-qa" class="tab-content" style="display: none;">
+                    <div class="qa-card">
+                        <div class="qa-question">
+                            <span>1. What is the difference between Overfitting and Underfitting?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="qa-answer">
+                            <p><strong>Answer:</strong> Overfitting occurs when a model learns the training data too well (including noise), performing poorly on new data. Underfitting occurs when a model is too simple to capture the underlying patterns, performing poorly on both training and new data.</p>
+                            <h4>Explanation:</h4>
+                            <p>Overfitting implies high variance and low bias. Underfitting implies high bias and low variance. We aim for a balance using techniques like regularization, cross-validation, and adjusting model complexity.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="../js/code-snippets.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script>
+        // Tabs Logic
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+                
+                btn.classList.add('active');
+                document.getElementById(btn.getAttribute('data-target')).style.display = 'block';
+            });
+        });
+
+        // Accordion Logic
+        document.querySelectorAll('.qa-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const answer = q.nextElementSibling;
+                const icon = q.querySelector('i');
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+                } else {
+                    answer.style.display = 'block';
+                    icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
